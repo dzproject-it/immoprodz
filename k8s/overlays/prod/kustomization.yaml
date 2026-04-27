@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: immopromdz-dz
+
+resources:
+  - ../../base
+
+images:
+  - name: immopromdz/nginx
+    newName: ghcr.io/dzproject-it/immopromdz/nginx
+    newTag: latest
+  - name: immopromdz/api
+    newName: ghcr.io/dzproject-it/immopromdz/api
+    newTag: latest

@@ -1,0 +1,41 @@
+export default {
+  "contact.title": "Contactez-nous",
+  "contact.subtitle": "Notre équipe est à votre disposition pour répondre à toutes vos questions",
+  "contact.ourCoords": "Nos coordonnées",
+  "contact.sendMessage": "Envoyez-nous un message",
+  "contact.ourLocation": "Notre localisation",
+  "contact.whatsapp": "Discuter sur WhatsApp",
+
+  "contact.info.address": "Adresse",
+  "contact.info.phone": "Téléphone",
+  "contact.info.email": "Email",
+  "contact.info.hours": "Horaires",
+
+  "contact.form.firstName": "Prénom",
+  "contact.form.lastName": "Nom",
+  "contact.form.email": "Email",
+  "contact.form.phone": "Téléphone",
+  "contact.form.subject": "Sujet",
+  "contact.form.message": "Message",
+  "contact.form.messagePlaceholder": "Décrivez votre demande...",
+  "contact.form.firstNamePlaceholder": "Votre prénom",
+  "contact.form.lastNamePlaceholder": "Votre nom",
+  "contact.form.phonePlaceholder": "0550 000 000",
+  "contact.form.selectSubject": "Sélectionnez un sujet",
+  "contact.form.submit": "Envoyer le message",
+  "contact.form.submitting": "Envoi en cours...",
+  "contact.form.charCount": "caractères",
+
+  "contact.subject.info": "Demande d'information",
+  "contact.subject.inscription": "Inscription promoteur",
+  "contact.subject.support": "Support technique",
+  "contact.subject.partnership": "Partenariat",
+  "contact.subject.other": "Autre",
+
+  "contact.success.title": "Message envoyé !",
+  "contact.success.desc": "Nous vous répondrons dans les plus brefs délais.",
+
+  "contact.error.tooLong": "Le message ne peut pas dépasser 500 caractères.",
+  "contact.error.generic": "Une erreur s'est produite. Veuillez réessayer.",
+  "contact.error.network": "Une erreur réseau s'est produite.",
+};

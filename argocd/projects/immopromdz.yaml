@@ -1,0 +1,52 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: immopromdz
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  description: ImmoPromDZ – qualif et production
+
+  sourceRepos:
+    - https://github.com/dzproject-it/immoprodz
+
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: immopromdz-qualif
+    - server: https://kubernetes.default.svc
+      namespace: immopromdz-dz
+
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+
+  namespaceResourceWhitelist:
+    - group: apps
+      kind: Deployment
+    - group: apps
+      kind: StatefulSet
+    - group: ""
+      kind: Service
+    - group: ""
+      kind: ConfigMap
+    - group: ""
+      kind: PersistentVolumeClaim
+    - group: ""
+      kind: ServiceAccount
+    - group: networking.k8s.io
+      kind: Ingress
+    - group: autoscaling
+      kind: HorizontalPodAutoscaler
+    - group: traefik.io
+      kind: Middleware
+    - group: ""
+      kind: LimitRange
+    - group: ""
+      kind: ResourceQuota
+
+  roles:
+    - name: read-only
+      description: Lecture seule sur le projet
+      policies:
+        - p, proj:immopromdz:read-only, applications, get, immopromdz/*, allow

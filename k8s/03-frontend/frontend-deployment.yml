@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: immopromdz-web
+  namespace: immopromdz-dz
+  labels:
+    app: immopromdz-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: immopromdz-web
+  template:
+    metadata:
+      labels:
+        app: immopromdz-web
+    spec:
+      containers:
+        - name: nginx
+          image: ghcr.io/dzproject-it/immopromdz/nginx:latest
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 5

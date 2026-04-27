@@ -1,0 +1,180 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String   @id @default(uuid())
+  email            String   @unique
+  password         String
+  prenom           String
+  nom              String
+  telephone        String?
+  role             String   @default("acquereur")
+  avatarUrl        String?
+  ville            String?
+  bio              String?
+  onboardingDone   Boolean  @default(false)
+  emailVerified    Boolean  @default(false)
+  referralCount    Int      @default(0)
+  referralCodeUsed String?
+  referralApplied  Boolean  @default(false)
+  resetToken       String?
+  resetTokenExp    DateTime?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  favoris Favori[]
+  alertes AlerteNotification[]
+}
+
+model Promoteur {
+  id                 String   @id @default(uuid())
+  nom                String
+  logo               String?
+  description        String?
+  ville              String?
+  wilaya             String?
+  adresse            String?
+  telephone          String?
+  email              String?
+  siteWeb            String?
+  dateCreation       String?
+  agrement           String?
+  nbProjets          Int      @default(0)
+  nbBiensTotal       Int      @default(0)
+  nbBiensVendus      Int      @default(0)
+  nbBiensDisponibles Int      @default(0)
+  prixMoyenM2        Int      @default(0)
+  note               Float    @default(0)
+  nbAvis             Int      @default(0)
+  zones              String[]
+  types              String[]
+  projetsIds         String[]
+  certifCnl          Boolean  @default(false)
+  certifLpa          Boolean  @default(false)
+  image              String?
+  createdAt          DateTime @default(now())
+
+  projets      Projet[]
+  reservations Reservation[]
+  messages     Message[]
+}
+
+model Projet {
+  id            String   @id @default(uuid())
+  nom           String
+  wilaya        String
+  commune       String?
+  type          String   @default("Résidence")
+  gamme         String   @default("Promotionnel")
+  avancement    Int      @default(0)
+  prixMin       Int      @default(0)
+  prixMax       Int      @default(0)
+  disponibilite String   @default("Disponible")
+  image         String?
+  images        String[]
+  description   String?
+  nbEtages      Int      @default(0)
+  nbAppartements Int     @default(0)
+  nbLocaux      Int      @default(0)
+  nbParkings    Int      @default(0)
+  ascenseur     Boolean  @default(false)
+  conformiteCnl Boolean  @default(false)
+  conformiteLpa Boolean  @default(false)
+  promoteurNom  String?
+  datelivraison String?
+  lat           Float?
+  lng           Float?
+  superficie    Float?
+  dateAjout     String?
+  isNew         Boolean  @default(false)
+  videoUrl      String?
+  createdAt     DateTime @default(now())
+
+  promoteurId  String?
+  promoteur    Promoteur?    @relation(fields: [promoteurId], references: [id])
+  biens        Bien[]
+  reservations Reservation[]
+  messages     Message[]
+}
+
+model Bien {
+  id            String   @id @default(uuid())
+  type          String
+  superficie    Float
+  prix          Int
+  disponibilite String   @default("Disponible")
+  etage         Int?
+  reference     String?
+  createdAt     DateTime @default(now())
+
+  projetId     String
+  projet       Projet        @relation(fields: [projetId], references: [id])
+  reservations Reservation[]
+}
+
+model Reservation {
+  id              String   @id @default(uuid())
+  clientNom       String
+  clientEmail     String
+  clientTelephone String?
+  montant         Int?
+  statut          String   @default("En attente")
+  dateReservation DateTime @default(now())
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  promoteurId String
+  promoteur   Promoteur @relation(fields: [promoteurId], references: [id])
+  projetId    String
+  projet      Projet    @relation(fields: [projetId], references: [id])
+  bienId      String?
+  bien        Bien?     @relation(fields: [bienId], references: [id])
+  messages    Message[]
+}
+
+model Message {
+  id          String   @id @default(uuid())
+  clientNom   String
+  clientEmail String
+  sujet       String
+  message     String
+  lu          Boolean  @default(false)
+  dateMessage DateTime @default(now())
+  createdAt   DateTime @default(now())
+
+  promoteurId   String
+  promoteur     Promoteur    @relation(fields: [promoteurId], references: [id])
+  projetId      String?
+  projet        Projet?      @relation(fields: [projetId], references: [id])
+  reservationId String?
+  reservation   Reservation? @relation(fields: [reservationId], references: [id])
+}
+
+model Favori {
+  userId    String
+  projetId  String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@id([userId, projetId])
+}
+
+model AlerteNotification {
+  id        String   @id @default(uuid())
+  projetId  String
+  projetNom String
+  types     String[]
+  email     String
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+}

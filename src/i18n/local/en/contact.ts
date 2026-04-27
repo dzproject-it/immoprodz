@@ -1,0 +1,41 @@
+export default {
+  "contact.title": "Contact Us",
+  "contact.subtitle": "Our team is available to answer all your questions",
+  "contact.ourCoords": "Our contact details",
+  "contact.sendMessage": "Send us a message",
+  "contact.ourLocation": "Our location",
+  "contact.whatsapp": "Chat on WhatsApp",
+
+  "contact.info.address": "Address",
+  "contact.info.phone": "Phone",
+  "contact.info.email": "Email",
+  "contact.info.hours": "Hours",
+
+  "contact.form.firstName": "First name",
+  "contact.form.lastName": "Last name",
+  "contact.form.email": "Email",
+  "contact.form.phone": "Phone",
+  "contact.form.subject": "Subject",
+  "contact.form.message": "Message",
+  "contact.form.messagePlaceholder": "Describe your request...",
+  "contact.form.firstNamePlaceholder": "Your first name",
+  "contact.form.lastNamePlaceholder": "Your last name",
+  "contact.form.phonePlaceholder": "0550 000 000",
+  "contact.form.selectSubject": "Select a subject",
+  "contact.form.submit": "Send message",
+  "contact.form.submitting": "Sending...",
+  "contact.form.charCount": "characters",
+
+  "contact.subject.info": "Information request",
+  "contact.subject.inscription": "Developer registration",
+  "contact.subject.support": "Technical support",
+  "contact.subject.partnership": "Partnership",
+  "contact.subject.other": "Other",
+
+  "contact.success.title": "Message sent!",
+  "contact.success.desc": "We will get back to you as soon as possible.",
+
+  "contact.error.tooLong": "Message cannot exceed 500 characters.",
+  "contact.error.generic": "An error occurred. Please try again.",
+  "contact.error.network": "A network error occurred.",
+};

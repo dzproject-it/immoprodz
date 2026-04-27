@@ -1,0 +1,34 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: immopromdz-qualif
+
+resources:
+  - ../../base
+
+patches:
+  - target:
+      kind: Ingress
+      name: immopromdz-ingress
+    patch: |
+      - op: replace
+        path: /spec/rules/0/host
+        value: immopromdz-qualif.87.106.4.161.nip.io
+  - target:
+      kind: ConfigMap
+      name: immopromdz-api-config
+    patch: |
+      - op: replace
+        path: /data/APP_URL
+        value: "https://immopromdz-qualif.87.106.4.161.nip.io"
+      - op: replace
+        path: /data/NODE_ENV
+        value: "staging"
+
+images:
+  - name: immopromdz/nginx
+    newName: ghcr.io/dzproject-it/immopromdz/nginx
+    newTag: qualif-latest
+  - name: immopromdz/api
+    newName: ghcr.io/dzproject-it/immopromdz/api
+    newTag: qualif-latest

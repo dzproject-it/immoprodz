@@ -1,0 +1,22 @@
+# Middleware: strip prefix /api avant envoi au backend
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: strip-api-prefix
+  namespace: immopromdz-dz
+spec:
+  stripPrefix:
+    prefixes:
+      - /api
+---
+# Middleware: strip prefix /socket.io (pas de strip, pass-through)
+# Headers WebSocket pour Socket.io
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: websocket-headers
+  namespace: immopromdz-dz
+spec:
+  headers:
+    customRequestHeaders:
+      X-Forwarded-Proto: "https"

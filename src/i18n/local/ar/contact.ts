@@ -1,0 +1,41 @@
+export default {
+  "contact.title": "اتصل بنا",
+  "contact.subtitle": "فريقنا متاح للإجابة على جميع أسئلتك",
+  "contact.ourCoords": "معلومات الاتصال",
+  "contact.sendMessage": "أرسل لنا رسالة",
+  "contact.ourLocation": "موقعنا",
+  "contact.whatsapp": "تحدث على واتساب",
+
+  "contact.info.address": "العنوان",
+  "contact.info.phone": "الهاتف",
+  "contact.info.email": "البريد الإلكتروني",
+  "contact.info.hours": "ساعات العمل",
+
+  "contact.form.firstName": "الاسم الأول",
+  "contact.form.lastName": "اسم العائلة",
+  "contact.form.email": "البريد الإلكتروني",
+  "contact.form.phone": "الهاتف",
+  "contact.form.subject": "الموضوع",
+  "contact.form.message": "الرسالة",
+  "contact.form.messagePlaceholder": "صف طلبك...",
+  "contact.form.firstNamePlaceholder": "اسمك الأول",
+  "contact.form.lastNamePlaceholder": "اسم عائلتك",
+  "contact.form.phonePlaceholder": "0550 000 000",
+  "contact.form.selectSubject": "اختر موضوعاً",
+  "contact.form.submit": "إرسال الرسالة",
+  "contact.form.submitting": "جاري الإرسال...",
+  "contact.form.charCount": "حرف",
+
+  "contact.subject.info": "طلب معلومات",
+  "contact.subject.inscription": "تسجيل مطور",
+  "contact.subject.support": "الدعم التقني",
+  "contact.subject.partnership": "شراكة",
+  "contact.subject.other": "أخرى",
+
+  "contact.success.title": "تم إرسال الرسالة!",
+  "contact.success.desc": "سنرد عليك في أقرب وقت ممكن.",
+
+  "contact.error.tooLong": "لا يمكن أن تتجاوز الرسالة 500 حرف.",
+  "contact.error.generic": "حدث خطأ. يرجى المحاولة مرة أخرى.",
+  "contact.error.network": "حدث خطأ في الشبكة.",
+};
